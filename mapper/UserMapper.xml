@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.backproject.mapper.UserMapper">
+
+    <select id="login" resultType="com.example.backproject.entity.User"
+            parameterType="com.example.backproject.entity.User">
+        select * from user where username = #{username} and password = #{password}
+    </select>
+
+    <select id="getUserList" resultType="com.example.backproject.entity.User"
+            parameterType="com.example.backproject.entity.User">
+        select * from user
+        <where>
+            <if test="username != '' and username!=null">
+                username like CONCAT('%', #{username}, '%')
+            </if>
+        </where>
+    </select>
+    <select id="getUserById" resultType="com.example.backproject.entity.User"
+            parameterType="com.example.backproject.entity.User">
+        select * from user
+        where id=#{id}
+    </select>
+
+    <insert id="addUser" parameterType="com.example.backproject.entity.User">
+        insert into user(
+            username,
+            password,
+            birthday,
+            sex,
+            address,
+            address1,
+            address2,
+            headImg
+        ) values (
+            #{username},
+            #{password},
+            #{birthday},
+            #{sex},
+            #{address},
+            #{address1},
+            #{address2},
+            #{headImg}
+        )
+    </insert>
+
+    <update id="updateUser" parameterType="com.example.backproject.entity.User">
+        update user
+        <set>
+            <if test="username != '' and username!=null">
+                username=#{username},
+            </if>
+            <if test="password != '' and password!=null">
+                password=#{password},
+            </if>
+            <if test="birthday!=null">
+                birthday=#{birthday},
+            </if>
+            <if test="sex != '' and sex!=null">
+                sex=#{sex},
+            </if>
+            <if test="address != '' and address!=null">
+                address=#{address},
+            </if>
+            <if test="address1 != '' and address1!=null">
+                address1=#{address1},
+            </if>
+            <if test="address2 != '' and address2!=null">
+                address2=#{address2},
+            </if>
+            <if test="headImg != '' and headImg!=null">
+                headImg=#{headImg},
+            </if>
+        </set>
+        where
+        id=#{id}
+    </update>
+
+    <delete id="deleteUser" parameterType="com.example.backproject.entity.User">
+        delete from user where id = #{id}
+    </delete>
+</mapper>
+

@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>后台管理</title>
+    <style>
+        #sidebar {
+            display: flex; /* 使用flex布局 */
+            flex-direction: column; /* 垂直排列 */
+            width: 200px;
+            height: 850px;
+            background-color: #2b2b2b;
+            padding: 20px;
+            float: left;
+        }
+
+        #sidebar a {
+            display: block;
+            color: #fff;
+            text-decoration: none;
+            padding: 10px;
+            margin-bottom: 5px;
+            background-color: #2b2b2b;
+        }
+
+        #sidebar a.active {
+            background-color: #007700;
+        }
+
+        #content {
+            flex: 1;
+            padding: 20px;
+        }
+
+        ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        li {
+            margin-bottom: 10px;
+        }
+
+        .user-list {
+            border: 1px solid #000;
+            padding: 10px;
+            margin-top: 20px;
+            border: 0;
+
+        }
+
+        .user-list table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .user-list table tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+
+        .user-list table th, .user-list table td {
+            border: 1px solid #000;
+            padding: 8px;
+            text-align: left;
+        }
+
+        #h2 {
+            color: #ffffff;
+        }
+
+        #top {
+            background-color: #2b2b2b;
+            width: 1600px;
+            height: 100px;
+        }
+
+        #h1 {
+            font-size: 38px;
+            color: #ffffff;
+            padding-top: 20px;
+            padding-left: 300px;
+        }
+
+        #xinxi {
+            width: 1600px;
+            height: 790px;
+        }
+
+        #zhongjian {
+            background-color: #ffffff;
+            border-radius: 30px;
+            box-shadow: 0 5px 50px rgba(128, 123, 123, 0.737);
+            height: 760px;
+            width: 1335px;
+            margin-left: 260px;
+            margin-top: 20px;
+        }
+
+        #search {
+            width: 200px;
+            height: 30px;
+        }
+
+        #button3 {
+            margin-top: 20px;
+            padding: 10px;
+            background-color: #076b1e;
+            border: none;
+            color: #fff;
+            font-size: 14px;
+            cursor: pointer;
+            margin-left: 300px;
+        }
+
+        #button4 {
+            margin-top: 20px;
+            padding: 10px;
+            background-color: #076b1e;
+            border: none;
+            color: #fff;
+            font-size: 14px;
+            cursor: pointer;
+            margin-left: 100px;
+        }
+
+        #sousuo {
+            margin-left: 30px;
+            margin-top: 20px;
+        }
+
+        #button1 {
+            float: left;
+            margin-top: 3px;
+            padding: 10px;
+            background-color: #076b1e;
+            border: none;
+            color: #fff;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        #button2 {
+            margin-top: 3px;
+            padding: 10px;
+            background-color: #076b1e;
+            border: none;
+            color: #fff;
+            font-size: 14px;
+            cursor: pointer;
+            margin-left: 10px;
+        }
+
+        #personal-section {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+            padding-top: 70px;
+            margin-left: 100px;
+        }
+
+        #personal-section h1 {
+            margin-bottom: 10px;
+        }
+
+        #personal-section label {
+            display: block;
+            margin-top: 10px;
+        }
+
+        #personal-section input[type="text"],
+        #personal-section select {
+            width: 100%;
+            padding: 5px;
+            font-size: 14px;
+        }
+
+        #personal-section button {
+            display: block;
+            margin-top: 20px;
+            padding: 10px;
+            background-color: #076b1e;
+            border: none;
+            color: #fff;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        #a1 {
+            color: #ffffff;
+            text-decoration: none;
+
+        }
+    </style>
+    <script>
+        function handleProvinceChange() {
+            var provinceSelect = document.getElementById("province");
+            var citySelect = document.getElementById("city");
+            // 禁用城市选择框
+            citySelect.disabled = false;
+            // 清空城市选择框的选项
+            citySelect.innerHTML = "<option value=''>请选择城市</option>";
+            // 根据选择的省份设置相应的城市选项
+            var provinceValue = provinceSelect.value;
+            if (provinceValue === "北京") {//北京省
+                citySelect.innerHTML += "<option value='北京市'>北京市</option>";
+            } else if (provinceValue === "陕西") {//陕西省
+                citySelect.innerHTML += "<option value='西安市'>西安市</option>";
+                citySelect.innerHTML += "<option value='咸阳市'>咸阳市</option>";
+                citySelect.innerHTML += "<option value='汉中市'>汉中市</option>";
+                citySelect.innerHTML += "<option value='安康市'>安康市</option>";
+                citySelect.innerHTML += "<option value='延安市'>延安市</option>";
+                citySelect.innerHTML += "<option value='宝鸡市'>宝鸡市</option>";
+                citySelect.innerHTML += "<option value='榆林市'>榆林市</option>";
+                citySelect.innerHTML += "<option value='铜川市'>铜川市</option>";
+            } else if (provinceValue === "河北") {//河北省
+                citySelect.innerHTML += "<option value='石家庄市'>石家庄市</option>";
+            } else if (provinceValue === "山西") {//山西省
+                citySelect.innerHTML += "<option value='太原市'>太原市</option>";
+            } else if (provinceValue === "辽宁") {//辽宁省
+                citySelect.innerHTML += "<option value='沈阳市'>沈阳市</option>";
+            } else if (provinceValue === "吉林") {//吉林省
+                citySelect.innerHTML += "<option value='长春市'>长春市</option>";
+            } else if (provinceValue === "黑龙江") {//黑龙江省
+                citySelect.innerHTML += "<option vlue='哈尔滨市'>哈尔滨市</option>";
+            } else if (provinceValue === "江苏") {//江苏省
+                citySelect.innerHTML += "<option value='无锡市'>无锡市</option>";
+            } else if (provinceValue === "浙江") {//浙江省
+                citySelect.innerHTML += "<option value='杭州市'>杭州市</option>";
+            } else if (provinceValue === "安徽") {//安徽省
+                citySelect.innerHTML += "<option value='合肥市'>合肥市</option>";
+            } else if (provinceValue === "湖北") {//湖北省
+                citySelect.innerHTML += "<option value='武汉市'>武汉市</option>";
+            } else if (provinceValue === "武汉") {//福建省
+                citySelect.innerHTML += "<option value='福州市'>福州市</option>";
+            } else if (provinceValue === "山东") {//山东省
+                citySelect.innerHTML += "<option value='济南市'>济南市</option>";
+            } else if (provinceValue === "河南") {//河南省
+                citySelect.innerHTML += "<option value='洛阳市'>洛阳市</option>";
+            } else if (provinceValue === "广东") {//广东省
+                citySelect.innerHTML += "<option value='广州市'>广州市</option>";
+            } else if (provinceValue === "湖南") {//湖南省
+                citySelect.innerHTML += "<option value='长沙市'>长沙市</option>";
+            } else if (provinceValue === "广西") {//广西省
+                citySelect.innerHTML += "<option value='南宁市'>南宁市</option>";
+            } else if (provinceValue === "海南") {//海南省
+                citySelect.innerHTML += "<option value='海口市'>海口市</option>";
+            } else if (provinceValue === "四川") {//四川省
+                citySelect.innerHTML += "<option value='成都市'>成都市</option>";
+            } else if (provinceValue === "贵州") {//贵州省
+                citySelect.innerHTML += "<option value='贵阳市'>贵阳市</option>";
+            }
+        }
+    </script>
+
+</head>
+<body>
+<div id="app">
+    <div id="sidebar">
+        <ul>
+            <li><h2 id="h2">MENU</h2></li>
+            <li><a href="后台管理.html">用户管理</a></li>
+            <li><a href="管理员.html">管理员</a></li>
+            <li><a href="商品管理.html">商品管理</a></li>
+            <li><a href="商品销量.html">商品销量</a></li>
+            <li><a href="新闻管理.html">新闻管理</a></li>
+            <li><a href="../html/登录.html">退出</a></li>
+
+            <!-- 其他目录项目 -->
+        </ul>
+    </div>
+    <div id="top">
+        <h1 id="h1">新增用户</h1>
+    </div>
+    <div id="xinxi">
+        <div id="zhongjian">
+            <div id="personal-section">
+                <h1></h1>
+                <form>
+
+                    <label for="username">用户名：</label>
+                    <input type="text" id="username" placeholder="" v-model="username">
+
+                    <label for="username">密码：</label>
+                    <input type="text" id="password" placeholder="" v-model="password">
+
+                    <label for="birthdate">出生年月：</label>
+                    <input type="date" id="birthdate" name="birthdate" v-model="birthday">
+
+                    <label for="gender">性别：</label>
+                    <select id="gender" v-model="sex">>
+                        <option value="男">男</option>
+                        <option value="男">女</option>
+                        <option value="其他">其他</option>
+                    </select>
+
+                    <label >收货地址</label>
+                    <label for="province">省份：</label>
+                    <select id="province" name="province" onchange="handleProvinceChange()" v-model="address">>
+                        <option value="">请选择省份</option>
+                        <option value="北京">北京</option>
+                        <option value="陕西">陕西</option>
+                        <option value="河北">河北</option>
+                        <option value="山西">山西</option>
+                        <option value="辽宁">辽宁</option>
+                        <option value="吉林">吉林</option>
+                        <option value="黑龙江">黑龙江</option>
+                        <option value="江苏">江苏</option>
+                        <option value="浙江">浙江</option>
+                        <option value="安徽">安徽</option>
+                        <option value="湖北">湖北</option>
+                        <option value="福建">福建</option>
+                        <option value="山东">山东</option>
+                        <option value="河南">河南</option>
+                        <option value="广东">广东</option>
+                        <option value="湖南">湖南</option>
+                        <option value="广西">广西</option>
+                        <option value="海南">海南</option>
+                        <option value="四川">四川</option>
+                        <option value="贵州">贵州</option>
+                        <option value="西藏">西藏</option>
+                    </select>
+                    <label for="city">城市：</label>
+                    <select id="city" name="city" disabled v-model="address1">
+                        <option value="">请选择城市</option>
+                    </select>
+                    <label for="xxdz">详细地址：</label>
+                    <input type="text" id="xxdz" placeholder="" v-model="address2">
+                </form>
+            </div>
+            <button id="button3" @click="addForm()">保存</button>
+
+            <button id="button4"><a href="后台管理.html" id="a1">返回</a></button>
+        </div>
+    </div>
+</div>
+</body>
+<script src="../html/js/jquery-1.11.3.js"></script>
+<script src="../html/js/vue.min.js"></script>
+<script>
+
+    new Vue({
+        el: '#app',
+        data: function () {
+            return {
+                username: '',
+                password: '',
+                birthday: '',
+                sex: '',
+                address: '',
+                address1: '',
+                address2: '',
+                selectList: [],
+            }
+        },
+        methods: {
+            addForm() {
+                const that = this
+                $.ajax({
+                    //几个参数需要注意一下
+                    type: "POST", //方法类型
+                    dataType: "json", //预期服务器返回的数据类型
+                    url: "../../addUser",
+                    contentType: "application/json",
+                    data: JSON.stringify({
+                        "username": that.username,
+                        "password": that.password,
+                        "birthday": that.birthday,
+                        "sex": that.sex,
+                        "address": that.address,
+                        "address1": that.address1,
+                        "address2": that.address2,
+                    }),
+                    success: function (data) {
+                        window.location.href = '后台管理.html'
+                    },
+                    error: function () {
+                        alert("异常！");
+                    }
+                });
+            },
+        },
+    })
+</script>
+</html>

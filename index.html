@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>首页</title>
+    <style type="text/css">
+        #nav {
+            background-color: #ffffffcc;
+            width: 1650px;
+            height: 44px;
+        }
+
+        #nav a {
+            display: block;
+            text-decoration: none;
+        }
+
+        #logo {
+            width: 200px;
+            height: 44px;
+            margin-left: 100px;
+        }
+
+        #nav ul li {
+            list-style: none;
+            float: right;
+            margin-right: 50px;
+            margin-top: 15px;
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 17px;
+
+        }
+
+        #nav ul li a {
+            color: #181818;
+        }
+
+        #nav ul li a:hover {
+            color: #ff0000;
+        }
+
+        #buttom1 {
+            width: 1100px;
+            height: 100px;
+            background-color: #f2f6f8;
+            margin-left: -80px;
+            margin-top: 30px;
+        }
+
+        #buttom1-1 {
+            padding-top: 15px;
+        }
+
+        #buttom1-1-1 {
+            font-size: 18px;
+            margin-left: -90px;
+        }
+
+        #buttom1-1-2 {
+            font-size: 14px;
+            padding-top: 5px;
+            padding-left: 40px;
+        }
+
+        #buttom1-1-2 a {
+            text-decoration: none;
+            color: #181818;
+            margin-left: 20px;
+        }
+
+        #buttom2 {
+            font-size: 15px;
+            padding-top: 30px;
+            padding-left: 400px;
+            margin-top: 30px;
+            padding-bottom: 50px;
+        }
+
+        #buttom2:hover {
+            opacity: 0.5;
+        }
+
+        #buttom2 a {
+            margin-left: 15px;
+            text-decoration: none;
+            color: #000000;
+        }
+
+        #banner {
+            width: 900px;
+            height: 490px;
+            position: relative;
+            margin-left: 200px;
+            float: left;
+            margin-top: 20px;
+            padding-left: 100px;
+        }
+
+        #banner ul#b_pic li {
+            width: 100%;
+            height: 450px;
+            overflow: hidden;
+            position: absolute;
+            top: 0;
+            display: none;
+        }
+
+        #banner ul#b_pic li img {
+            width: 100%;
+            height: 450px;
+            display: block;
+        }
+
+        #banner ul#b_an {
+            position: absolute;
+            width: 100%;
+            bottom: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        #banner ul#b_an li {
+            list-style: none;
+            width: 13px;
+            height: 13px;
+            background: #fff;
+            margin: 0 3px;
+            border-radius: 13px
+        }
+
+        #banner ul#b_an .active {
+            background-color: #3b69c4;
+            color: #fff;
+        }
+
+        #fmxw1 b {
+            font-size: 30px;
+            color: #ffffff;
+            margin-left: 80px;
+        }
+
+        #fmxw1 {
+            margin-top: 30px;
+            background-color: #0d41a8;
+        }
+
+        #fmxw2 {
+            margin-top: 40px;
+        }
+
+        #fmxw2 a {
+            text-decoration: none;
+            color: #181818;
+        }
+
+        #fmxw2 a:hover {
+            color: #ff0000;
+        }
+
+        #fmxw3 {
+            margin-top: 50px;
+        }
+
+        #fmxw3 a {
+            text-decoration: none;
+            color: #181818;
+        }
+
+        #fmxw3 a:hover {
+            color: #ff0000;
+        }
+
+        #fmxw4 {
+            margin-top: 50px;
+        }
+
+        #fmxw4 a {
+            text-decoration: none;
+            color: #181818;
+        }
+
+        #fmxw4 a:hover {
+            color: #ff0000;
+        }
+
+        #fmxw {
+            height: 450px;
+            width: 300px;
+            margin-left: 340px;
+            display: inline-block;
+        }
+
+        #zhongbu {
+            width: 100px;
+            height: 300px;
+            display: inline-block;
+        }
+
+        #img1 {
+            height: 370px;
+            margin-left: 80px;
+        }
+
+        #youbu {
+            width: 100px;
+            height: 300px;
+            display: inline-block;
+        }
+
+        #img2 {
+            height: 370px;
+            margin-left: 320px;
+        }
+
+        #gnxw {
+            width: 1000px;
+            height: 50px;
+            background-color: #3b69c4;
+            margin-top: 30px;
+            margin-left: 330px;
+        }
+
+        #gnxw b {
+            font-size: 30px;
+            color: #ffffff;
+            margin-left: 150px;
+            padding-top: 30px;
+        }
+
+        #gnxwzw {
+            width: 850px;
+            height: 510px;
+            margin-left: 380px;
+            margin-top: 30px;
+            display: inline-block;
+        }
+
+        #ssjqg {
+            margin-top: 30px;
+        }
+
+        #ssjqg b {
+            font-size: 23px;
+            margin-top: 100px;
+        }
+
+        #ssjqg p {
+            font-size: 13px;
+            margin-top: 10px;
+        }
+
+        #ssjqg a {
+            text-decoration: none;
+            color: #181818;
+        }
+
+        #ssjqg a:hover {
+            color: #cf4141;
+        }
+
+        #nhzq {
+            padding-top: 30px;
+        }
+
+        #nhzq b {
+            font-size: 23px;
+        }
+
+        #nhzq p {
+            font-size: 13px;
+            margin-top: 10px;
+        }
+
+        #nhzq a {
+            text-decoration: none;
+            color: #181818;
+        }
+
+        #nhzq a:hover {
+            color: #cf4141;
+        }
+
+        #dbzq {
+            padding-top: 30px;
+        }
+
+        #dbzq b {
+            font-size: 23px;
+        }
+
+        #dbzq p {
+            font-size: 13px;
+            margin-top: 10px;
+        }
+
+        #dbzq a {
+            text-decoration: none;
+            color: #181818;
+        }
+
+        #dbzq a:hover {
+            color: #cf4141;
+        }
+
+        #hh {
+            padding-top: 30px;
+        }
+
+        #hh b {
+            font-size: 23px;
+        }
+
+        #hh p {
+            font-size: 13px;
+            margin-top: 10px;
+        }
+
+        #hh a {
+            text-decoration: none;
+            color: #181818;
+        }
+
+        #hh a:hover {
+            color: #cf4141;
+        }
+
+        #xwsjg {
+            height: 50px;
+            width: 1000px;
+            margin-left: -55px;
+            background-color: #3b69c4;
+        }
+
+        #xwsjg b {
+            font-size: 30px;
+            color: #ffffff;
+            margin-left: 200px;
+            margin-top: 10px;
+        }
+
+        #ssjqg {
+            margin-top: 30px;
+        }
+
+        #ssjqg b {
+            font-size: 23px;
+            margin-top: 100px;
+        }
+
+        #ssjqg p {
+            font-size: 13px;
+            margin-top: 10px;
+        }
+
+        #ssjqg a {
+            text-decoration: none;
+            color: #181818;
+        }
+
+        #ssjqg a:hover {
+            color: #cf4141;
+        }
+
+        .ssjqg {
+            margin-top: 30px;
+        }
+
+        .ssjqg b {
+            font-size: 23px;
+            margin-top: 100px;
+        }
+
+        .ssjqg p {
+            font-size: 13px;
+            margin-top: 10px;
+        }
+
+        .ssjqg a {
+            text-decoration: none;
+            color: #181818;
+        }
+
+        .ssjqg a:hover {
+            color: #cf4141;
+        }
+
+        #swt {
+            width: 1650px;
+            height: 50px;
+            background-color: #076b1e;
+        }
+
+        #gfdyy {
+            margin-top: 23px;
+        }
+
+        #gfdyy b {
+            font-size: 23px;
+            margin-top: 100px;
+        }
+
+        #gfdyy p {
+            font-size: 13px;
+            margin-top: 10px;
+        }
+
+        #gfdyy a {
+            text-decoration: none;
+            color: #181818;
+        }
+
+        #gfdyy a:hover {
+            color: #cf4141;
+        }
+
+        #gfjs {
+            margin-top: 23px;
+        }
+
+        #gfjs b {
+            font-size: 23px;
+            margin-top: 100px;
+        }
+
+        #gfjs p {
+            font-size: 13px;
+            margin-top: 10px;
+        }
+
+        #gfjs a {
+            text-decoration: none;
+            color: #181818;
+        }
+
+        #gfjs a:hover {
+            color: #cf4141;
+        }
+
+        #gf {
+            width: 1000px;
+            height: 50px;
+            background-color: #ffffff;
+            margin-top: 500px;
+            margin-left: -40px;
+        }
+
+        #gf b {
+            font-size: 23px;
+            margin-left: 150px;
+            padding-top: 30px;
+        }
+
+        #gf {
+            width: 850px;
+            height: 510px;
+            margin-left: -10px;
+            margin-top: 30px;
+            display: inline-block;
+        }
+
+        #xinwen {
+            margin-left: 310px;
+            margin-top: 10px;
+            margin-bottom: 10px;
+        }
+
+        #xinwen a {
+            text-decoration: none;
+            font-size: 40px;
+            color: #c00000;
+        }
+
+        #xinwen a:hover {
+            color: #679771;
+        }
+
+        #nav2img {
+            width: 1650px;
+            margin-left: 20px;
+            margin-top: 20px;
+        }
+
+    </style>
+    <script>
+        function initCarousel() {
+            var banner = document.getElementById('banner');
+            var b_pic = banner.querySelector('#b_pic');
+            var b_an = banner.querySelector('#b_an');
+            var b_pic_length = b_pic.children.length;
+            var index = 0;
+
+            function changeBanner() {
+                index++;
+                if (index >= b_pic_length) {
+                    index = 0;
+                }
+                b_pic.children[index].style.display = 'block';
+                b_pic.children[index == 0 ? b_pic_length - 1 : index - 1].style.display = 'none';
+                b_an.children[index].classList.add('active');
+                b_an.children[index == 0 ? b_pic_length - 1 : index - 1].classList.remove('active');
+            }
+
+            setInterval(changeBanner, 2000);
+        }
+
+        window.onload = initCarousel;
+    </script>
+</head>
+<body>
+<div id="app">
+    <div id="top">
+        <img src="image\top.jpg" alt="">
+    </div>
+    <div id="nav">
+        <ul>
+            <li><a href="关于我们.html">联系我们</a></li>
+            <li><a href="登录.html">个人</a></li>
+            <li><a href="购物.html">文创小店</a></li>
+            <li><a href="国防教育.html">国防教育</a></li>
+            <li><a href="军事装备.html">军事装备</a></li>
+            <li><a href="新闻时政.html">新闻时政</a></li>
+            <li><a href="index.html">首页</a></li>
+            <li><a href="index.html"></a></li>
+        </ul>
+        <img src="image\11.jpg" alt="" id="logo">
+        <hr width="1500px">
+    </div>
+    <div id="nav2">
+        <img src="image\nav2.jpg" alt="" id="nav2img">
+    </div>
+    <div id="xinwen">
+        <a href="习近平出席.html" target="_blank">十四届全国人大二次会议举行第二次全体会议 习近平等出席</a>
+    </div>
+    <div class="banner2" id="banner">
+        <ul id="b_pic">
+            <li style="display: block;"><a href="上将.html" target="_blank"><img src="image\上将.jpg" alt=""></a></li>
+            <li><a href="新闻南海.html" target="_blank"><img src="image\新闻南海.jpg" alt=""></a></li>
+            <li><a href="训练.html" target="_blank"><img src="image\训练.jpg" alt=""></a></li>
+        </ul>
+        <ul id="b_an">
+            <li></li>
+            <li></li>
+            <li></li>
+        </ul>
+    </div>
+    <div id="fmxw">
+        <div id="fmxw1">
+            <b>封面新闻</b>
+        </div>
+        <div id="fmxw2">
+            <a href="上将.html" target="_blank"> <b>中央军委举行晋升上将军衔仪式</b>
+                <p>&nbsp;&nbsp;&nbsp; 12月25日，中央军委晋升上将军衔...</p></a>
+        </div>
+        <div id="fmxw3">
+            <a href="新闻南海.html" target="_blank"><b>南部战区海军某支队开展实战化训练。</b>
+                <p>&nbsp;&nbsp;&nbsp;南部战区海军某支队开展实战化训练。</p></a>
+        </div>
+        <div id="fmxw4">
+            <a href="训练.html" target="_blank"><b>东部战区空军航空兵某旅开展多课目飞行训练</b>
+                <p>&nbsp;&nbsp;&nbsp;近日，东部战区空军航空兵某旅开...</p></a>
+        </div>
+    </div>
+    <div id="zhongbu">
+        <img src="image\军号.jpg" alt="" id="img1">
+    </div>
+    <div id="youbu">
+        <img src="image\二维码.jpg" alt="" id="img2">
+    </div>
+    <hr width="950px" id="hr1">
+    <div id="gnxw">
+        <b>新闻快看</b>
+    </div>
+    <div id="gnxwzw">
+        <div class="ssjqg" v-for="(item,index) in selectList" :key="index">
+            <a href="javascript:void(0)" @click="toDetail(item)" target="_blank"><b>{{item.name}}</b><br>
+                <p>{{item.sendTime}} - {{item.sendPlace}}</p>
+            </a>
+        </div>
+        <hr width="850px" align="left">
+        <div id="xwsjg">
+            <b>国防教育文献</b>
+        </div>
+        <div id="gf">
+
+            <div id="ssjqg">
+                <a href="国防的意义.html" target="_blank"><b>国防的意义</b><br>
+                    <p>经济是国防的物质基础，国防的强大有赖于经济的发展。春秋时期就提出“富国强兵”的思想，孙子指出：</p></a>
+            </div>
+            <hr width="850px" align="left">
+            <div id="gfjs">
+                <a href="国防建设.html" target="_blank"><b>现代化的国防建设</b><br>
+                    <p>1994年美国就开始搞以信息技术、微电子技术为核心的技术革命，与此同时，在军事领域也展开了一场革命。</p></a>
+            </div>
+            <hr width="850px" align="left">
+            <div id="gfdyy">
+                <a href="大国重器.html" target="_blank"><b>大国重器，与世界一起走向未来</b><br>
+                    <p>广州曾经举办过一场全世界的财富论坛，世界的一些IT业的大佬都来了，1180架无人机组成了“财富”两个字。我当时就惊呆了，这得需要多么缜密的技术啊，但我们实现了。</p></a>
+            </div>
+            <hr width="850px" align="left">
+            <div id="buttom1">
+                <div id="buttom1-1">
+                    <div id="buttom1-1-1"><b>友情链接</b></div>
+                    <div id="buttom1-1-2"><p>
+                        <a href="http://www.81.cn" target="_blank">中国军网</a>
+                        <a href="http://81rc.81.cn" target="_blank">军队人才网</a>
+                        <a href="http://www.gfbzb.gov.cn/" target="_blank">全国征兵网</a>
+                        <a href="http://www.xinhuanet.com/" target="_blank">新华网</a>
+                        <a href="http://www.people.com.cn/" target="_blank">人民网</a>
+                        <a href="http://www.cctv.com/" target="_blank">央视网</a>
+                        <a href="http://www.chinanews.com/" target="_blank">中新网</a>
+                        <a href="http://www.cnr.cn/" target="_blank">央广网</a>
+                        <a href="http://www.gmw.cn/" target="_blank">光明网</a>
+                        <a href="http://www.gov.cn/" target="_blank">中国政府网</a>
+                        <a href="https://www.mfa.gov.cn/" target="_blank">外交部</a>
+                        <a href="http://www.scio.gov.cn/" target="_blank">国新办</a>
+                        <a href="http://www.gwytb.gov.cn/" target="_blank">国台办</a>
+                    </p></div>
+                    <div id="buttom2">
+                        <a href="关于我们.html">关于我们 &nbsp;&nbsp;&nbsp;&nbsp;|</a>
+                        <a href="关于我们.html">版权说明 &nbsp;&nbsp;&nbsp;&nbsp;|</a>
+                        <a href="关于我们.html">联系我们</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+<script src="../html/js/jquery-1.11.3.js"></script>
+<script src="../html/js/vue.min.js"></script>
+<script>
+
+    new Vue({
+        el: '#app',
+        data: function () {
+            return {
+                name: '',
+                selectList: [],
+            }
+        },
+        created() {
+            this.getList();
+        },
+        methods: {
+            getList() {
+                const that = this
+                $.ajax({
+                    //几个参数需要注意一下
+                    type: "POST", //方法类型
+                    dataType: "json", //预期服务器返回的数据类型
+                    url: "../../getNewsList",
+                    contentType: "application/json",
+                    data: JSON.stringify({
+                        "name": that.name,
+                    }),
+                    success: function (data) {
+                        data.forEach((item) => {
+                            item.sendTime = that.getDate(item.sendTime)
+                        })
+                        that.selectList = data
+                    },
+                    error: function () {
+                        alert("异常！");
+                    }
+                });
+            },
+            toDetail(item){
+                window.location.href = `newsDetail.html?id=${item.id}`;
+            },
+            getDate(date) {
+                var date = new Date(date);
+                this.year = date.getFullYear();
+                this.month = date.getMonth() + 1;
+                this.date = date.getDate();
+                this.hour = date.getHours() < 10 ? "0" + date.getHours() : date.getHours();
+                this.minute = date.getMinutes() < 10 ? "0" + date.getMinutes() : date.getMinutes();
+                this.second = date.getSeconds() < 10 ? "0" + date.getSeconds() : date.getSeconds();
+                var currentTime = this.year + '-' + this.month + '-' + this.date;
+                return currentTime;
+            }
+        },
+        mounted() {
+            console.log(13123);
+        },
+    })
+</script>
+</html>

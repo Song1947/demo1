@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.backproject.mapper.AdminMapper">
+    <select id="loginAdmin" resultType="com.example.backproject.entity.Admin"
+            parameterType="com.example.backproject.entity.Admin">
+        select * from admin where username = #{username} and password = #{password}
+    </select>
+    <select id="getAdminList" resultType="com.example.backproject.entity.Admin"
+            parameterType="com.example.backproject.entity.Admin">
+        select * from admin
+        <where>
+            <if test="username != '' and username!=null">
+                username like CONCAT('%', #{username}, '%')
+            </if>
+        </where>
+    </select>
+    <select id="getAdminById" resultType="com.example.backproject.entity.Admin"
+            parameterType="com.example.backproject.entity.Admin">
+        select * from admin
+        where id = #{id}
+    </select>
+    <insert id="addAdmin" parameterType="com.example.backproject.entity.Admin">
+        insert into admin(
+            username,
+            password,
+            birthday,
+            sex,
+            address,
+            address1,
+            address2,
+            headImg
+        ) values (
+            #{username},
+            #{password},
+            #{birthday},
+            #{sex},
+            #{address},
+            #{address1},
+            #{address2},
+            #{headImg}
+        )
+    </insert>
+
+    <update id="updateAdmin" parameterType="com.example.backproject.entity.Admin">
+        update admin
+        <set>
+            <if test="username != '' and username!=null">
+                username=#{username},
+            </if>
+            <if test="password != '' and password!=null">
+                password=#{password},
+            </if>
+            <if test="birthday!=null">
+                birthday=#{birthday},
+            </if>
+            <if test="sex != '' and sex!=null">
+                sex=#{sex},
+            </if>
+            <if test="address != '' and address!=null">
+                address=#{address},
+            </if>
+            <if test="headImg != '' and headImg!=null">
+                headImg=#{headImg}
+            </if>
+        </set>
+        where
+        id=#{id}
+    </update>
+
+    <delete id="deleteAdmin" parameterType="com.example.backproject.entity.Admin">
+        delete from admin where id = #{id}
+    </delete>
+</mapper>
+

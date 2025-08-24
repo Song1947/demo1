@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>后台管理</title>
+    <style>
+        #sidebar {
+            display: flex; /* 使用flex布局 */
+            flex-direction: column; /* 垂直排列 */
+            width: 200px;
+            height: 850px;
+            background-color: #2b2b2b;
+            padding: 20px;
+            float: left;
+        }
+
+        #sidebar a {
+            display: block;
+            color: #fff;
+            text-decoration: none;
+            padding: 10px;
+            margin-bottom: 5px;
+            background-color: #2b2b2b;
+        }
+
+        #sidebar a.active {
+            background-color: #007700;
+        }
+
+        #content {
+            flex: 1;
+            padding: 20px;
+        }
+
+        ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        li {
+            margin-bottom: 10px;
+        }
+
+        .user-list {
+            border: 1px solid #000;
+            padding: 10px;
+            margin-top: 20px;
+            border: 0;
+
+        }
+
+        .user-list table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .user-list table tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+
+        .user-list table th, .user-list table td {
+            border: 1px solid #000;
+            padding: 8px;
+            text-align: left;
+        }
+
+        #h2 {
+            color: #ffffff;
+        }
+
+        #top {
+            background-color: #2b2b2b;
+            width: 1600px;
+            height: 100px;
+        }
+
+        #h1 {
+            font-size: 38px;
+            color: #ffffff;
+            padding-top: 20px;
+            padding-left: 300px;
+        }
+
+        #xinxi {
+            width: 1600px;
+            height: 790px;
+        }
+
+        #zhongjian {
+            background-color: #ffffff;
+            border-radius: 30px;
+            box-shadow: 0 5px 50px rgba(128, 123, 123, 0.737);
+            height: 760px;
+            width: 1335px;
+            margin-left: 260px;
+            margin-top: 20px;
+        }
+
+        #search {
+            width: 200px;
+            height: 30px;
+        }
+
+        #button3 {
+            margin-top: 20px;
+            padding: 10px;
+            background-color: #076b1e;
+            border: none;
+            color: #fff;
+            font-size: 14px;
+            cursor: pointer;
+            margin-left: 300px;
+        }
+
+        #button4 {
+            margin-top: 20px;
+            padding: 10px;
+            background-color: #076b1e;
+            border: none;
+            color: #fff;
+            font-size: 14px;
+            cursor: pointer;
+            margin-left: 100px;
+        }
+
+        #sousuo {
+            margin-left: 30px;
+            margin-top: 20px;
+        }
+
+        #button1 {
+            float: left;
+            margin-top: 3px;
+            padding: 10px;
+            background-color: #076b1e;
+            border: none;
+            color: #fff;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        #button2 {
+            margin-top: 3px;
+            padding: 10px;
+            background-color: #076b1e;
+            border: none;
+            color: #fff;
+            font-size: 14px;
+            cursor: pointer;
+            margin-left: 10px;
+        }
+
+        #personal-section {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+            padding-top: 70px;
+            margin-left: 100px;
+        }
+
+        #personal-section h1 {
+            margin-bottom: 10px;
+        }
+
+        #personal-section label {
+            display: block;
+            margin-top: 10px;
+        }
+
+        #personal-section input[type="text"],
+        #personal-section select {
+            width: 100%;
+            padding: 5px;
+            font-size: 14px;
+        }
+
+        #personal-section button {
+            display: block;
+            margin-top: 20px;
+            padding: 10px;
+            background-color: #076b1e;
+            border: none;
+            color: #fff;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        #a1 {
+            color: #ffffff;
+            text-decoration: none;
+
+        }
+    </style>
+    <script>
+        function handleProvinceChange() {
+            var provinceSelect = document.getElementById("province");
+            var citySelect = document.getElementById("city");
+            // 禁用城市选择框
+            citySelect.disabled = false;
+            // 清空城市选择框的选项
+            citySelect.innerHTML = "<option value=''>请选择城市</option>";
+            // 根据选择的省份设置相应的城市选项
+            var provinceValue = provinceSelect.value;
+            if (provinceValue === "province1") {//北京省
+                citySelect.innerHTML += "<option value='city1'>北京市</option>";
+            } else if (provinceValue === "province2") {//陕西省
+                citySelect.innerHTML += "<option value='city2'>西安市</option>";
+                citySelect.innerHTML += "<option value='city2'>咸阳市</option>";
+                citySelect.innerHTML += "<option value='city2'>汉中市</option>";
+                citySelect.innerHTML += "<option value='city2'>安康市</option>";
+                citySelect.innerHTML += "<option value='city2'>延安市</option>";
+                citySelect.innerHTML += "<option value='city2'>宝鸡市</option>";
+                citySelect.innerHTML += "<option value='city2'>榆林市</option>";
+                citySelect.innerHTML += "<option value='city2'>铜川市</option>";
+            } else if (provinceValue === "province3") {//河北省
+                citySelect.innerHTML += "<option value='city2'>石家庄市</option>";
+            } else if (provinceValue === "province4") {//山西省
+                citySelect.innerHTML += "<option value='city2'>太原市</option>";
+            } else if (provinceValue === "province5") {//辽宁省
+                citySelect.innerHTML += "<option value='city2'>沈阳市</option>";
+            } else if (provinceValue === "province6") {//吉林省
+                citySelect.innerHTML += "<option value='city2'>长春市</option>";
+            } else if (provinceValue === "province7") {//黑龙江省
+                citySelect.innerHTML += "<option vlue='city2'>哈尔滨市</option>";
+            } else if (provinceValue === "province8") {//江苏省
+                citySelect.innerHTML += "<option value='city2'>无锡市</option>";
+            } else if (provinceValue === "province9") {//浙江省
+                citySelect.innerHTML += "<option value='city2'>杭州市</option>";
+            } else if (provinceValue === "province10") {//安徽省
+                citySelect.innerHTML += "<option value='city2'>合肥市</option>";
+            } else if (provinceValue === "province11") {//湖北省
+                citySelect.innerHTML += "<option value='city2'>武汉市</option>";
+            } else if (provinceValue === "province12") {//福建省
+                citySelect.innerHTML += "<option value='city2'>福州市</option>";
+            } else if (provinceValue === "province13") {//山东省
+                citySelect.innerHTML += "<option value='city2'>济南市</option>";
+            } else if (provinceValue === "province14") {//河南省
+                citySelect.innerHTML += "<option value='city2'>洛阳市</option>";
+            } else if (provinceValue === "province15") {//广东省
+                citySelect.innerHTML += "<option value='city2'>广州市</option>";
+            } else if (provinceValue === "province16") {//湖南省
+                citySelect.innerHTML += "<option value='city2'>长沙市</option>";
+            } else if (provinceValue === "province17") {//广西省
+                citySelect.innerHTML += "<option value='city2'>南宁市</option>";
+            } else if (provinceValue === "province18") {//海南省
+                citySelect.innerHTML += "<option value='city2'>海口市</option>";
+            } else if (provinceValue === "province19") {//四川省
+                citySelect.innerHTML += "<option value='city2'>成都市</option>";
+            } else if (provinceValue === "province20") {//贵州省
+                citySelect.innerHTML += "<option value='city2'>贵阳市</option>";
+            }
+        }
+    </script>
+
+</head>
+<body>
+<div id="app">
+    <div id="sidebar">
+        <ul>
+            <li><h2 id="h2">MENU</h2></li>
+            <li><a href="后台管理.html">用户管理</a></li>
+            <li><a href="管理员.html">管理员</a></li>
+            <li><a href="商品管理.html">商品管理</a></li>
+            <li><a href="商品销量.html">商品销量</a></li>
+            <li><a href="新闻管理.html">新闻管理</a></li>
+            <li><a href="../html/登录.html">退出</a></li>
+
+            <!-- 其他目录项目 -->
+        </ul>
+    </div>
+    <div id="top">
+        <h1 id="h1">修改新闻</h1>
+    </div>
+    <div id="xinxi">
+        <div id="zhongjian">
+            <div id="personal-section">
+                <h1></h1>
+                <form>
+
+                    <label for="mingcheng">新闻名称：</label>
+                    <input type="text" id="mingcheng" placeholder="" v-model="name">
+
+                    <label for="laiyuan">来源：</label>
+                    <input type="text" id="laiyuan" placeholder="" v-model="source">
+                    <label for="birthdate">发布时间：</label>
+                    <input type="date" id="birthdate" name="fabushijian" v-model="sendTime">
+
+
+                    <label for="didian">发布地点：</label>
+                    <input type="text" id="didian" placeholder="" v-model="sendPlace">
+                    <label for="zhengwen">正文：</label>
+                    <input type="text" id="zhengwen" placeholder="" v-model="content">
+                </form>
+                <button id="button3" @click="editForm()">保存</button>
+
+                <button id="button4"><a href="新闻管理.html" id="a1">返回</a></button>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+<script src="../html/js/jquery-1.11.3.js"></script>
+<script src="../html/js/vue.min.js"></script>
+<script>
+    new Vue({
+        el: '#app',
+        data: function () {
+            return {
+                editId: '',
+                name: '',
+                source: '',
+                sendTime: '',
+                sendPlace: '',
+                content: '',
+                selectList: [],
+            }
+        },
+        mounted() {
+            this.editId = this.getQueryVariable('id')
+            const that = this
+            $.ajax({
+                //几个参数需要注意一下
+                type: "POST", //方法类型
+                dataType: "json", //预期服务器返回的数据类型
+                url: "../../getNewsById",
+                contentType: "application/json",
+                data: JSON.stringify({
+                    "id": that.editId,
+                }),
+                success: function (data) {
+                    that.name = data.name
+                    that.source = data.source
+                    that.sendTime = data.sendTime
+                    that.sendPlace = data.sendPlace
+                    that.content = data.content
+                },
+                error: function () {
+                    alert("异常！");
+                }
+            });
+        },
+        methods: {
+            editForm() {
+                const that = this
+                $.ajax({
+                    //几个参数需要注意一下
+                    type: "POST", //方法类型
+                    dataType: "json", //预期服务器返回的数据类型
+                    url: "../../updateNews",
+                    contentType: "application/json",
+                    data: JSON.stringify({
+                        "id": that.editId,
+                        "name": that.name,
+                        "source": that.source,
+                        "sendTime": that.sendTime,
+                        "sendPlace": that.sendPlace,
+                        "content": that.content,
+                    }),
+                    success: function (data) {
+                        window.location.href = '新闻管理.html'
+                    },
+                    error: function () {
+                        alert("异常！");
+                    }
+                });
+            },
+            getQueryVariable(variable) {
+                var query = window.location.search.substring(1);
+                var vars = query.split("&");
+                for (var i = 0; i < vars.length; i++) {
+                    var pair = vars[i].split("=");
+                    if (pair[0] == variable) {
+                        return pair[1];
+                    }
+                }
+                return (false);
+            },
+            getDate(date){
+                var date = new Date(date);
+                this.year = date.getFullYear();
+                this.month = date.getMonth() + 1;
+                this.date = date.getDate();
+                this.hour = date.getHours() < 10 ? "0" + date.getHours() : date.getHours();
+                this.minute = date.getMinutes() < 10 ? "0" + date.getMinutes() : date.getMinutes();
+                this.second = date.getSeconds() < 10 ? "0" + date.getSeconds() : date.getSeconds();
+                var currentTime = this.year+'-'+this.month + '-' + this.date;
+                return currentTime;
+            }
+        },
+    })
+</script>
+</html>

@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.backproject.mapper.OrdersMapper">
+    <select id="getOrdersList" resultType="com.example.backproject.entity.Orders"
+            parameterType="com.example.backproject.entity.Orders">
+        select
+        orders.id,
+        orders.goodsId,
+        orders.userId,
+        orders.number,
+        orders.type,
+        goods.goodsName,
+        orders.price,
+        goods.img,
+        goods.remark
+        from orders
+        left join goods on goods.id = orders.goodsId
+        <where>
+            <if test="goodsName != '' and goodsName!=null">
+                goods.goodsName like CONCAT('%', #{goodsName}, '%')
+            </if>
+            <if test="type != '' and type!=null">
+                and orders.type = #{type}
+            </if>
+            <if test="userId != '' and userId!=null">
+                and orders.userId = #{userId}
+            </if>
+        </where>
+    </select>
+
+    <insert id="addOrders" parameterType="com.example.backproject.entity.Orders">
+        insert into orders(
+            userId,
+            goodsId,
+            number,
+            price,
+            type
+        ) values (
+            #{userId},
+            #{goodsId},
+            #{number},
+            #{price},
+            #{type}
+        )
+    </insert>
+
+    <update id="updateOrders" parameterType="com.example.backproject.entity.Orders">
+        update orders
+        <set>
+            <if test="goodsId != '' and goodsId!=null">
+                goodsId=#{goodsId},
+            </if>
+            <if test="number!=null">
+                number=#{number},
+            </if>
+            <if test="price!=null">
+                price=#{price},
+            </if>
+            <if test="type != '' and type!=null">
+                type=#{type},
+            </if>
+        </set>
+        where
+        id=#{id}
+    </update>
+
+    <delete id="deleteOrders" parameterType="com.example.backproject.entity.Orders">
+        delete from orders where id = #{id}
+    </delete>
+</mapper>
+

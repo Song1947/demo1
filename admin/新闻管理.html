@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>后台管理</title>
+    <style>
+        #sidebar {
+            display: flex; /* 使用flex布局 */
+            flex-direction: column; /* 垂直排列 */
+            width: 200px;
+            height: 850px;
+            background-color: #2b2b2b;
+            padding: 20px;
+            float: left;
+        }
+
+        #sidebar a {
+            display: block;
+            color: #fff;
+            text-decoration: none;
+            padding: 10px;
+            margin-bottom: 5px;
+            background-color: #2b2b2b;
+        }
+
+        #sidebar a.active {
+            background-color: #007700;
+        }
+
+        #content {
+            flex: 1;
+            padding: 20px;
+        }
+
+        ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        li {
+            margin-bottom: 10px;
+        }
+
+        .user-list {
+            border: 1px solid #000;
+            padding: 10px;
+            margin-top: 20px;
+            border: 0;
+
+        }
+
+        .user-list table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .user-list table tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+
+        .user-list table th, .user-list table td {
+            border: 1px solid #000;
+            padding: 8px;
+            text-align: left;
+        }
+
+        #h2 {
+            color: #ffffff;
+        }
+
+        #top {
+            background-color: #2b2b2b;
+            width: 1600px;
+            height: 100px;
+        }
+
+        #h1 {
+            font-size: 38px;
+            color: #ffffff;
+            padding-top: 20px;
+            padding-left: 300px;
+        }
+
+        #xinxi {
+            width: 1600px;
+            height: 790px;
+        }
+
+        #zhongjian {
+            background-color: #ffffff;
+            border-radius: 30px;
+            box-shadow: 0 5px 50px rgba(128, 123, 123, 0.737);
+            height: 760px;
+            width: 1335px;
+            margin-left: 260px;
+            margin-top: 20px;
+        }
+
+        #search {
+            width: 200px;
+            height: 30px;
+        }
+
+        #button3 {
+            margin-top: 20px;
+            padding: 10px;
+            background-color: #076b1e;
+            border: none;
+            color: #fff;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        #button4 {
+            margin-top: 20px;
+            padding: 10px;
+            background-color: #076b1e;
+            border: none;
+            color: #fff;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        #sousuo {
+            margin-left: 30px;
+            margin-top: 20px;
+        }
+
+        .pagination {
+            margin-top: 20px;
+            text-align: center;
+        }
+
+        .pagination button {
+            margin: 0 5px;
+            padding: 5px 10px;
+            cursor: pointer;
+        }
+
+        #button1 {
+            float: left;
+            margin-top: 3px;
+            padding: 10px;
+            background-color: #076b1e;
+            border: none;
+            color: #fff;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        #button2 {
+            margin-top: 3px;
+            padding: 10px;
+            background-color: #076b1e;
+            border: none;
+            color: #fff;
+            font-size: 14px;
+            cursor: pointer;
+            margin-left: 10px;
+        }
+
+        #a1 {
+            color: #ffffff;
+            text-decoration: none;
+        }
+    </style>
+    <script>
+        function searchUser() {
+            var input, filter, table, tr, td, i, txtValue;
+            input = document.getElementById("search");
+            filter = input.value.toUpperCase();
+            table = document.getElementsByTagName("table")[0];
+            tr = table.getElementsByTagName("tr");
+            for (i = 0; i < tr.length; i++) {
+                td = tr[i].getElementsByTagName("td")[0]; // 获取每一行的第一个单元格，即用户名那一列
+                if (td) {
+                    txtValue = td.textContent || td.innerText;
+                    if (txtValue.toUpperCase().indexOf(filter) > -1) {
+                        tr[i].style.display = "";
+                    } else {
+                        tr[i].style.display = "none";
+                    }
+                }
+            }
+        }
+
+        function deleteUser(event) {
+            var row = event.target.closest('tr'); // 获取要删除的行
+            row.remove(); // 删除行
+        }
+    </script>
+</head>
+<body>
+<div id="app">
+    <div id="sidebar">
+        <ul>
+            <li><h2 id="h2">MENU</h2></li>
+            <li><a href="后台管理.html">用户管理</a></li>
+            <li><a href="管理员.html">管理员</a></li>
+            <li><a href="商品管理.html">商品管理</a></li>
+            <li><a href="商品销量.html">商品销量</a></li>
+            <li><a href="新闻管理.html">新闻管理</a></li>
+            <li><a href="../html/登录.html">退出</a></li>
+
+            <!-- 其他目录项目 -->
+        </ul>
+    </div>
+    <div id="top">
+        <h1 id="h1">新闻管理</h1>
+    </div>
+    <div id="xinxi">
+        <div id="zhongjian">
+            <div id="sousuo">
+                <input type="text" id="search" placeholder="输入新闻名" v-model="name">
+                <button @click="getList()" id="button3">搜索</button>
+                <a href="新增新闻.html">
+                    <button id="button4">新增</button>
+                </a>
+            </div>
+            <div class="user-list">
+                <table frame="void" rules="all">
+                    <tr>
+                        <th>新闻名称</th>
+                        <th>来源</th>
+                        <th>发布时间</th>
+                        <th>发布地点</th>
+                        <th>正文</th>
+                        <th>操作</th>
+                    </tr>
+                    <tr v-for="(item,index) in selectList" :key="index">
+                        <td>{{item.name}}</td>
+                        <td>{{item.source}}</td>
+                        <td>{{item.sendTime}}</td>
+                        <td>{{item.sendPlace}}</td>
+                        <td>{{item.content}}</td>
+
+                        <td>
+                            <div id="button111">
+                                <button @click="editUser(item)" id="button1">修改</button>
+                                <button @click="deleteUser(item)" id="button2">删除</button>
+                            </div>
+                        </td>
+                    </tr>
+                </table>
+            </div>
+            <div class="pagination">
+                <button onclick="goToFirstPage()">首页</button>
+                <button onclick="goToPrevPage()">上一页</button>
+                <span id="currentPage">1</span>
+                <button onclick="goToNextPage()">下一页</button>
+                <button onclick="goToLastPage()">尾页</button>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+<script src="../html/js/jquery-1.11.3.js"></script>
+<script src="../html/js/vue.min.js"></script>
+<script>
+
+    new Vue({
+        el: '#app',
+        data: function () {
+            return {
+                name: '',
+                selectList: [],
+            }
+        },
+        created() {
+            this.getList();
+        },
+        methods: {
+            getList() {
+                const that = this
+                $.ajax({
+                    //几个参数需要注意一下
+                    type: "POST", //方法类型
+                    dataType: "json", //预期服务器返回的数据类型
+                    url: "../../getNewsList",
+                    contentType: "application/json",
+                    data: JSON.stringify({
+                        "name": that.name,
+                    }),
+                    success: function (data) {
+                        data.forEach((item) => {
+                            item.sendTime = that.getDate(item.sendTime)
+                        })
+                        that.selectList = data
+                    },
+                    error: function () {
+                        alert("异常！");
+                    }
+                });
+            },
+            editUser(item) {
+                window.location.href = `修改新闻.html?id=${item.id}`;
+            },
+            deleteUser(item) {
+                const that = this
+                $.ajax({
+                    //几个参数需要注意一下
+                    type: "POST", //方法类型
+                    dataType: "json", //预期服务器返回的数据类型
+                    url: "../../deleteNews",
+                    contentType: "application/json",
+                    data: JSON.stringify({
+                        "id": item.id,
+                    }),
+                    success: function (data) {
+                        that.getList()
+                    },
+                    error: function () {
+                        alert("异常！");
+                    }
+                });
+            },
+            getDate(date) {
+                var date = new Date(date);
+                this.year = date.getFullYear();
+                this.month = date.getMonth() + 1;
+                this.date = date.getDate();
+                this.hour = date.getHours() < 10 ? "0" + date.getHours() : date.getHours();
+                this.minute = date.getMinutes() < 10 ? "0" + date.getMinutes() : date.getMinutes();
+                this.second = date.getSeconds() < 10 ? "0" + date.getSeconds() : date.getSeconds();
+                var currentTime = this.year + '-' + this.month + '-' + this.date;
+                return currentTime;
+            }
+        },
+        mounted() {
+            console.log(13123);
+        },
+    })
+</script>
+</html>

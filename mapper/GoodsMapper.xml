@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.backproject.mapper.GoodsMapper">
+    <select id="getGoodsList" resultType="com.example.backproject.entity.Goods"
+            parameterType="com.example.backproject.entity.Goods">
+        select * from goods
+        <where>
+            <if test="goodsName != '' and goodsName!=null">
+                goodsName like CONCAT('%', #{goodsName}, '%')
+            </if>
+        </where>
+    </select>
+    <select id="getGoodsById" resultType="com.example.backproject.entity.Goods"
+            parameterType="com.example.backproject.entity.Goods">
+        select * from goods
+        where id = #{id}
+    </select>
+
+    <insert id="addGoods" parameterType="com.example.backproject.entity.Goods" useGeneratedKeys = "true" keyProperty = "id">
+        insert into goods(
+            goodsName,
+            price,
+            img,
+            remark
+        ) values (
+            #{goodsName},
+            #{price},
+            #{img},
+            #{remark}
+        )
+    </insert>
+
+    <update id="updateGoods" parameterType="com.example.backproject.entity.Goods">
+        update goods
+        <set>
+            <if test="goodsName != '' and goodsName!=null">
+                goodsName=#{goodsName},
+            </if>
+            <if test="price != '' and price!=null">
+                price=#{price},
+            </if>
+            <if test="img != '' and img!=null">
+                img=#{img},
+            </if>
+            <if test="remark != '' and remark!=null">
+                remark=#{remark},
+            </if>
+        </set>
+        where
+        id=#{id}
+    </update>
+    <update id="updateImage" parameterType="com.example.backproject.entity.Goods">
+        update goods set
+            img=#{img}
+        where
+            id=#{id}
+    </update>
+
+    <delete id="deleteGoods" parameterType="com.example.backproject.entity.Goods">
+        delete from goods where id = #{id}
+    </delete>
+</mapper>
+
